@@ -1,37 +1,44 @@
-Code written in March 2026 by Andrea Bernardy for
-CS420 at Colorado State University taught by Professor Ewan Davies
+# Pyordle
 
-Dependencies:
-Colorama, numpy
+A work-in-progress Python clone of *Wordle* (by The New York Times) featuring a benchmarking mode for comparing Wordle-solving heuristics.
 
-Pyordle is a work-in-progress clone of hit game 'Wordle' by The New York Times featuring two separate modes of play. 
-The 'Player' mode allows the user to play a traditional game of Wordle utilizing a limited set of words defined in word_data.py. 
-Meanwhile the 'Computer' mode allows the user to select a number of iterations on which to compare solving heuristics on different statistical metrics.
+Written in March 2026 by Andrea Bernardy for CS420 at Colorado State University (taught by Professor Ewan Davies).
 
-Implemented solving heuristics:
-    - Random heuristic selects a valid remaining guess uniformly at random.
-    - The Minimax heuristic select a guess representing the best worst-case which is defined as the smallest amount of further available valid guesses after guessing.
-    - The Entropy heuristic first assumes a uniform distribution across the remaining valid solutions and then selects the guess with the highest average information
-    gain across all guesses. Average information gain is computed by utilizing Shannon's Entropy function on the probability of receiving each possible "pattern"
-    of similarity to remaining valid solutions. 
+## Modes of Play
 
+* **Player Mode:** Play a traditional game of Wordle using the word lists defined in `word_data.py`.
+* **Computer Mode:** Run a configurable number of simulated games to benchmark and compare solving heuristics across statistical metrics.
 
-Limitations / Future Improvements:
+## Getting Started
 
-    - Performance-wise the minimax and entropy heuristics could be refined using a number of techniques to speed up simulation time. In particular, our entropy heuristic
+### Prerequisites
 
-Credits:
+* Python 3.x
+* `colorama`
+* `numpy`
 
-valid_solutions and valid_guesses datasets in word_data.py come from a dataset by Ewan Davies.
+### Installation & Usage
 
-Entropy and minimax heuristics come from in class content and algorithms in Introduction to Algorithms by Cormen, Leiserson, Rivest, and Stein.
+1. Install the required dependencies:
+   ```bash
+   pip install colorama numpy
+   ```
 
-https://orenbell.com/finding-optimal-guesses-in-wordle-using-entropy/ was used for the purposes
-of comparative analysis and ideation.
+## Implemented Solving Heuristics
 
-https://github.com/ao9000/wordle-solver provided a convenient solution to the 
-overhead of using tuples and dictionaries in pattern comparisons. 
-Instead, we may use a base-3 integer to store all patterns 
-and provide cheap operations.
+- **Random:** Selects a valid remaining guess uniformly at random.
+- **Minimax:** Selects a guess representing the best worst-case, defined as the smallest number of remaining valid guesses after guessing.
+- **Entropy:** Assumes a uniform distribution across the remaining valid solutions and selects the guess with the highest average information gain. Average information gain is computed using Shannon's entropy on the probability of receiving each possible feedback pattern.
 
-ChatGPT was used in the debugging process to find performance bottlenecks.
+## Limitations & Future Improvements
+
+- **Performance:** The minimax and entropy heuristics could be refined using several techniques to speed up simulation time. In particular, the entropy heuristic could precompute the choice maximizing entropy for every pattern of the hardcoded opening guess, significantly reducing simulation time by eliminating recomputation of the largest search space on every run. Furthermore, simulations could be parallelized across processes to run many games concurrently and return total guesses per process to accurately compute statistical metrics.
+- **Player Baseline:** While the random heuristic is intended as a control against the average guess of a typical player, human players are unlikely to guess uniformly at random across all words since some are more archaic than others. This could be mitigated by using a dataset of the most commonly used words in modern writing to build a weighted probability distribution over word choices.
+
+## Credits
+
+- `VALID_SOLUTIONS` and `VALID_GUESSES` datasets in `word_data.py` come from a dataset by Professor Ewan Davies.
+- Entropy and minimax heuristics come from in-class content and *Introduction to Algorithms* by Cormen, Leiserson, Rivest, and Stein.
+- [Finding Optimal Guesses in Wordle Using Entropy](https://orenbell.com/finding-optimal-guesses-in-wordle-using-entropy/) was used for comparative analysis and ideation.
+- [ao9000/wordle-solver](https://github.com/ao9000/wordle-solver) provided a convenient solution to the overhead of using tuples and dictionaries in pattern comparisons by storing patterns as base-3 integers for cheaper operations.
+- ChatGPT was used in the debugging process to find performance bottlenecks.
