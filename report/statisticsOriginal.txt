@@ -1,0 +1,21 @@
+Entropy heuristic on 1000 iterations: 
+Average: 4.13
+Maximum: 6
+Median: 4.0
+Std. Deviation: 0.6380438856379708
+90th percentile: 5.0
+
+Minimax heuristic on 1000 iterations:
+Average: 4.573
+Maximum: 7
+Median: 5.0
+Std. Deviation: 0.6742929630360974
+90th percentile: 5.0
+
+Random heuristic on 1000 iterations:
+Average: 4.893
+Maximum: 7
+Median: 5.0
+Std. Deviation: 1.1906095077732246
+90th percentile: 7.0
+
